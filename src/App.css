@@ -55,31 +55,33 @@ p { font-weight: 500; line-height: 1.7; letter-spacing: 0.03em; }
 
 /* --- LOGIN PAGE --- */
 .login-card {
-  width: 100%; max-width: 450px; padding: 3.5rem 3rem; text-align: center;
+  width: 100%; max-width: 400px; padding: 3rem 2.5rem; text-align: center;
   box-shadow: var(--shadow-soft), var(--shadow-glow); border: 1px solid rgba(196, 154, 72, 0.2);
 }
 
 .login-title {
-  font-size: 2.4rem; margin-bottom: 2.5rem;
+  font-size: 2.2rem; margin-bottom: 2rem;
   background: var(--gradient-text-gold); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 900;
 }
 
+/* Google Button Specifics */
 .btn-social-google {
   width: 100%; display: flex; align-items: center; justify-content: center; gap: 1rem;
   background: #fff; color: #333; font-weight: 700; padding: 1rem;
   border-radius: var(--radius-pill); border: none; cursor: pointer; font-size: 1rem;
-  transition: transform 0.1s;
+  transition: transform 0.1s; margin-bottom: 1rem; /* Added margin */
 }
 .btn-social-google:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,255,255,0.1); }
 .btn-social-google img { width: 22px; height: 22px; }
 
-.login-divider { margin: 2rem 0; position: relative; text-align: center; }
+/* Hide Divider if only Google is used, but kept CSS just in case */
+.login-divider { margin: 1.5rem 0; position: relative; text-align: center; }
 .login-divider::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(255,255,255,0.1); }
-.login-divider span { position: relative; background: #151515; padding: 0 1rem; color: var(--color-text-muted); font-size: 0.9rem; }
+.login-divider span { position: relative; background: #151515; padding: 0 1rem; color: var(--color-text-muted); font-size: 0.85rem; }
 
-.login-label { display: block; text-align: left; margin-bottom: 1.8rem; font-size: 0.9rem; color: var(--color-text-muted); font-weight: 600; }
+.login-label { display: block; text-align: left; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--color-text-muted); font-weight: 600; }
 .login-label input {
-  width: 100%; margin-top: 0.8rem; padding: 1rem 1.2rem;
+  width: 100%; margin-top: 0.6rem; padding: 0.9rem 1.1rem;
   border-radius: var(--radius-md); border: 1px solid var(--color-border);
   background: #0f0f0f; color: #fff; font-size: 1rem; outline: none; transition: border-color 0.2s;
 }
@@ -87,17 +89,14 @@ p { font-weight: 500; line-height: 1.7; letter-spacing: 0.03em; }
 
 .btn-primary-full {
   width: 100%; background-image: var(--gradient-gold); color: #050505;
-  padding: 1rem; border: none; border-radius: var(--radius-pill); font-size: 1.05rem; font-weight: 800; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em;
-  box-shadow: 0 4px 20px rgba(196, 154, 72, 0.4); margin-top: 1.2rem;
+  padding: 1rem; border: none; border-radius: var(--radius-pill); font-size: 1rem; font-weight: 800; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em;
+  box-shadow: 0 4px 20px rgba(196, 154, 72, 0.4); margin-top: 1rem;
 }
 .btn-primary-full:hover { filter: brightness(1.1); transform: translateY(-2px); }
 
-.login-actions { display: flex; justify-content: flex-end; margin-bottom: 0.8rem; }
-.link-forgot { color: var(--color-gold); text-decoration: none; font-size: 0.85rem; font-weight: 600; }
-
 /* --- HEADER --- */
 .main-header {
-  height: 76px; background: rgba(12, 12, 12, 0.8); backdrop-filter: blur(20px);
+  height: 76px; background: rgba(12, 12, 12, 0.95); backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem;
   position: sticky; top: 0; z-index: 50;
 }
@@ -156,8 +155,8 @@ p { font-weight: 500; line-height: 1.7; letter-spacing: 0.03em; }
 .analytics-card h3 { font-size: 2rem; margin-bottom: 0.5rem; }
 
 /* TABLE UI */
-.transactions-panel { padding: 2.5rem; }
-.transactions-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.transactions-panel { padding: 2.5rem; overflow-x: auto; }
+.transactions-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 600px; }
 .transactions-table th { text-align: left; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); color: #888; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800; }
 .transactions-table td { padding: 1.2rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
 
@@ -205,67 +204,122 @@ p { font-weight: 500; line-height: 1.7; letter-spacing: 0.03em; }
 .btn-danger { background: linear-gradient(135deg, #ff6b6b, #c81e1e); color: #fff; }
 .button-row { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.5rem; }
 
-/* --- MOBILE PROFESSIONAL STYLING --- */
+/* ------------------------------------------- */
+/* --- MOBILE & RESPONSIVE FIXES (CRITICAL) --- */
+/* ------------------------------------------- */
+
 @media (max-width: 900px) {
   .main-layout { grid-template-columns: 80px 1fr; }
-  .side-nav { text-align: center; padding: 2rem 0.8rem; }
-  .nav-item { justify-content: center; font-size: 0.75rem; padding: 0.8rem; }
+  .side-nav { text-align: center; padding: 2rem 0.5rem; }
+  .nav-item { justify-content: center; font-size: 0.7rem; padding: 0.8rem 0.4rem; }
   .header-tag { display: none; }
   .analytics-actions { margin-left: 0; }
   .main-content { padding: 2rem; }
 }
 
 @media (max-width: 600px) {
-  /* LOGIN MOBILE */
-  .page-center { padding: 1rem; }
+  /* --- GENERAL --- */
+  .main-content { padding: 1.5rem 1rem 6rem 1rem; } /* Added bottom padding for nav */
+  .main-header { padding: 0 1rem; height: 60px; }
+  .header-email { display: none; }
+  h1 { font-size: 1.6rem; }
+  .view-title { font-size: 1.5rem; }
+
+  /* --- LOGIN MOBILE --- */
+  .page-center { padding: 1rem; align-items: flex-start; padding-top: 4rem; }
   .login-card { padding: 2rem 1.5rem; }
   
-  /* DASHBOARD MOBILE */
+  /* --- DASHBOARD MOBILE --- */
   .stat-grid {
-    grid-template-columns: 1fr 1fr; /* FORCE 2 COLUMNS */
-    gap: 0.8rem;
+    grid-template-columns: 1fr 1fr; /* Keep 2 columns */
+    gap: 10px; /* Tighter gap */
     margin-bottom: 2rem;
   }
   .stat-card {
-    padding: 1.2rem;
-    min-height: 110px; /* Reduced height for mobile */
+    padding: 1rem;
+    min-height: 100px;
+    border-left-width: 3px;
   }
-  .stat-card h3 { font-size: 1.6rem; }
+  .stat-card h3 { font-size: 1.5rem; word-break: break-all; } /* Prevent overflow of big numbers */
   .stat-card p { font-size: 0.65rem; margin-bottom: 0.5rem; }
 
-  /* ANALYTICS MOBILE */
-  .analytics-controls { flex-direction: column; align-items: stretch; gap: 1rem; padding: 1.5rem; }
-  .analytics-inputs { flex-direction: column; gap: 1rem; }
-  .control-item select { width: 100%; min-width: 0; }
-  .analytics-actions { justify-content: space-between; margin-top: 0.5rem; width: 100%; }
-  .btn-outline, .btn-danger { flex: 1; text-align: center; padding: 0.8rem; font-size: 0.75rem; }
+  /* --- QUICK LINKS MOBILE --- */
+  .quick-links {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .quick-links .btn, .quick-links a.btn {
+    padding: 1rem; font-size: 0.75rem;
+    flex-direction: column; text-align: center; gap: 0.5rem;
+  }
+
+  /* --- ANALYTICS MOBILE (FIXED LAYOUT) --- */
+  .analytics-controls {
+    flex-direction: column; 
+    gap: 1.2rem; 
+    padding: 1.2rem;
+    align-items: stretch;
+  }
+
+  /* Make Canteen & Range sit side-by-side */
+  .analytics-inputs {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+  }
+  .control-item {
+    flex: 1; /* Each takes 50% width */
+    min-width: 0; /* Prevents overflow */
+  }
+  .control-item select {
+    width: 100%;
+    min-width: 0;
+    padding: 0.8rem 0.5rem; /* Tighter padding for mobile */
+    font-size: 0.85rem;
+  }
+
+  /* Make Actions (Refresh/Delete) sit side-by-side */
+  .analytics-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 0;
+  }
+  .analytics-actions .btn {
+    flex: 1; /* Each button takes 50% width */
+    padding: 0.8rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
   
   .analytics-summary-grid {
-    grid-template-columns: 1fr 1fr; /* FORCE 2 COLUMNS */
-    gap: 0.8rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
-  .analytics-card { padding: 1.2rem; }
+  .analytics-card { padding: 1rem; }
   .analytics-card h3 { font-size: 1.4rem; } 
 
-  /* QUICK LINKS MOBILE */
-  .quick-links {
-    grid-template-columns: 1fr 1fr; /* FORCE 2 COLUMNS */
-    gap: 0.8rem;
+  .transactions-panel { padding: 1rem; }
+
+  /* --- NAV & LAYOUT MOBILE --- */
+  .main-layout { display: block; }
+  .side-nav { 
+    position: fixed; bottom: 0; left: 0; right: 0; 
+    border-top: 1px solid #333; background: #000; 
+    z-index: 999; padding: 0.5rem; 
+    display: flex; justify-content: space-around; 
+    border-right: none; height: auto;
   }
-  .quick-links .btn, .quick-links a.btn { padding: 1rem; font-size: 0.8rem; }
-
-  /* NAV & LAYOUT MOBILE */
-  .main-layout { display: block; padding-bottom: 90px; }
-  .side-nav { position: fixed; bottom: 0; left: 0; right: 0; border-top: 1px solid #333; background: #000; z-index: 100; padding: 0.8rem; display: flex; justify-content: space-around; border-right: none; }
   .nav-section { flex-direction: row; gap: 0; width: 100%; justify-content: space-around; }
-  .nav-item { width: auto; border: none; padding: 0.6rem; font-size: 0.75rem; display: flex; flex-direction: column; align-items: center; }
+  .nav-item { 
+    width: auto; border: none; padding: 0.5rem; 
+    font-size: 0.65rem; display: flex; flex-direction: column; align-items: center; 
+  }
   
-  .main-content { padding: 1.2rem 1rem; }
-  .header-email { display: none; }
-  .header-right { gap: 0.5rem; }
-  .main-header { padding: 0 1rem; height: 64px; }
-
-  /* EDITOR MOBILE */
+  /* --- EDITOR MOBILE --- */
   .two-column { grid-template-columns: 1fr; gap: 1.5rem; }
   .panel { padding: 1.5rem; }
   .button-row { flex-direction: column; gap: 1rem; }
